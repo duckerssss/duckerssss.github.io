@@ -9,7 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).parent
 OG = ROOT / "og"
 D = json.loads((ROOT / "data.js").read_text()[len("window.DATA="):].rstrip().rstrip(";"))
-LC = {"Rust": "#dea584", "Slint": "#2379f4", "JavaScript": "#f1e05a", "Python": "#3572a5",
+LC = {"C": "#555555", "Zig": "#ec915c", "Go": "#00add8", "TypeScript": "#3178c6", "Swift": "#f05138", "Objective-C": "#438eff", "Rust": "#dea584", "Slint": "#2379f4", "JavaScript": "#f1e05a", "Python": "#3572a5",
       "CSS": "#663399", "HTML": "#e34c26", "Shell": "#89e051"}
 SITE = f"{D['user']}.github.io"
 
@@ -59,13 +59,7 @@ def shoot(doc, out):
     Path(f.name).unlink()
 
 
-def desc(r):
-    if r["desc"]:
-        return r["desc"]
-    for l in r["readme"].splitlines():
-        if l.startswith("**EN:**"):
-            return l[7:].strip().split(". ")[0] + "."
-    return ""
+from build import summary as desc
 
 
 def main():
@@ -81,7 +75,7 @@ def main():
         top = max(r["loc"], key=r["loc"].get)
         fs = 96 if len(r["name"]) <= 10 else 80
         shoot(page(r["name"], f"{D['user']} /", desc(r),
-                   [(f"{n:,}", "lines"), (len(r["files"]), "files"), (top.lower(), "mostly"), (r["license"] or "-", "license")],
+                   [(f"{n:,}", "lines"), (len(r["files"]), "files"), (top.lower(), "mostly"), (r["license"] or "none", "license")],
                    r["loc"], f"{SITE}/{r['name']}", fs), OG / f"{r['name']}.png")
     print("banners written to", OG)
 

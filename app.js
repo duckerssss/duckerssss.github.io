@@ -4,7 +4,7 @@ const $ = (s, el = document) => el.querySelector(s);
 const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const LC = { Rust: '#dea584', Slint: '#2379f4', JavaScript: '#f1e05a', Python: '#3572a5', CSS: '#663399', HTML: '#e34c26', Shell: '#89e051', Markdown: '#083fa1', TOML: '#9c4221', Config: '#8a8a8a', Text: '#9a9a9a', Other: '#9a9a9a' };
+const LC = { C: '#555555', Zig: '#ec915c', Go: '#00add8', TypeScript: '#3178c6', Swift: '#f05138', 'Objective-C': '#438eff', Makefile: '#427819', Rust: '#dea584', Slint: '#2379f4', JavaScript: '#f1e05a', Python: '#3572a5', CSS: '#663399', HTML: '#e34c26', Shell: '#89e051', Markdown: '#083fa1', TOML: '#9c4221', Config: '#8a8a8a', Text: '#9a9a9a', Other: '#9a9a9a' };
 const num = n => Number(n).toLocaleString('en');
 const kb = b => b < 1024 ? b + ' B' : b < 1048576 ? (b / 1024).toFixed(1) + ' KB' : (b / 1048576).toFixed(1) + ' MB';
 const sum = a => a.reduce((x, y) => x + y, 0);
