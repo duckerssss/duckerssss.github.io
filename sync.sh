@@ -7,6 +7,10 @@ cd "$(dirname "$0")"
 USER=duckerssss
 SITE=https://$USER.github.io
 EMAIL=353075411+$USER@users.noreply.github.com
+# Always act as duckerssss, even if another gh account is active.
+GH_TOKEN=$(gh auth token -u "$USER")
+export GH_TOKEN
+[ "$(gh api user --jq .login)" = "$USER" ] || { echo "not $USER, stopping"; exit 1; }
 
 python3 build.py
 python3 banners.py
