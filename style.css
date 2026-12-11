@@ -15,8 +15,9 @@ button,input{font:inherit;color:inherit}
 /* top bar */
 .top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
 .top .wrap{display:flex;align-items:center;gap:18px;min-height:56px;flex-wrap:wrap}
-.top .me{font-weight:700;margin-right:auto;display:flex;gap:10px;align-items:baseline}
+.top .me{font-weight:700;margin-right:auto;display:flex;gap:10px;align-items:center}
 .top .me i{font-style:normal;color:var(--mut);font-weight:400}
+.top .me img{width:28px;height:28px;border-radius:50%;background:#fff6c9;border:1.5px solid var(--ink);align-self:center;object-fit:cover;object-position:50% 20%}
 .top nav{display:flex;gap:18px;flex-wrap:wrap}
 .top nav a{flex:none;color:var(--mut);padding:8px 0}
 .top nav a:hover,.top nav a[aria-current]{color:var(--ink)}

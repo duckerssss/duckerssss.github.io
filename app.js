@@ -53,7 +53,7 @@ function wave() {
 }
 
 function topbar(active) {
-  $('#top').innerHTML = `<div class="wrap"><a class="me" href="${B}./"><span>duckers</span><i>/${esc(U)}</i></a>
+  $('#top').innerHTML = `<div class="wrap"><a class="me" href="${B}./"><img src="${B}og/avatar.png" alt="" width="28" height="28"><span>duckers</span><i>/${esc(U)}</i></a>
   <nav>${D.repos.map(r => `<a href="${B}${esc(r.name)}/"${r.name === active ? ' aria-current="page"' : ''}>${esc(r.name)}</a>`).join('')}<a href="https://github.com/${esc(U)}">github ↗</a></nav></div><div class="wave" aria-hidden="true"></div>`;
   wave();
 }
