@@ -40,7 +40,8 @@ while read -r r; do
   if [ -z "$(gh api "repos/$USER/$r" --jq '.homepage // ""')" ]; then
     gh repo edit "$USER/$r" --homepage "$SITE/$r/" >/dev/null && echo "homepage: set for $r"
   fi
-  if ! curl -s "https://github.com/$USER/$r" | grep -q 'og:image" content="https://repository-images'; then
+  page=$(curl -s "https://github.com/$USER/$r" || true)
+  if [[ "$page" != *'og:image" content="https://repository-images'* ]]; then
     echo "social preview missing: $r (upload og/$r.png in repo Settings > Social preview)"
   fi
 done
